@@ -1,0 +1,66 @@
+@model List<UsuarioListado>
+@{
+    ViewData["Title"] = "Usuarios";
+}
+<h1 class="h3 mb-3">Administración de usuarios</h1>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Cambiar rol</th>
+                <th>Cuenta</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.Nombre</td>
+                    <td>@u.Correo</td>
+                    <td>@u.Rol</td>
+                    <td>
+                        @if (u.Activo)
+                        {
+                            <span class="badge bg-success">Activa</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Deshabilitada</span>
+                        }
+                    </td>
+                    <td>
+                        <form asp-controller="Admin" asp-action="CambiarRol" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="id" value="@u.Id" />
+                            <select name="rol" class="form-select form-select-sm">
+                                @foreach (var rol in RolesApp.Todos)
+                                {
+                                    <option value="@rol" selected="@(rol == u.Rol)">@rol</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Guardar</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form asp-controller="Admin" asp-action="CambiarEstado" method="post">
+                            <input type="hidden" name="id" value="@u.Id" />
+                            <input type="hidden" name="activo" value="@((!u.Activo).ToString().ToLower())" />
+                            @if (u.Activo)
+                            {
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Deshabilitar</button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-sm btn-outline-success">Habilitar</button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

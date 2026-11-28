@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Inicio";
+    bool autenticado = User.Identity?.IsAuthenticated ?? false;
+}
+<div class="py-4">
+    <h1 class="h2">Sistema web del taller mecánico</h1>
+    <p class="lead">Acceso protegido con cuentas de usuario y roles.</p>
+    @if (autenticado)
+    {
+        <a class="btn btn-primary" asp-controller="Home" asp-action="AreaPersonal">Ir a mi área personal</a>
+    }
+    else
+    {
+        <a class="btn btn-primary me-2" asp-controller="Cuenta" asp-action="Login">Iniciar sesión</a>
+        <a class="btn btn-outline-primary" asp-controller="Cuenta" asp-action="Registro">Crear cuenta</a>
+    }
+</div>

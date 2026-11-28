@@ -1,0 +1,15 @@
+@model PerfilViewModel
+@{
+    ViewData["Title"] = "Mi área personal";
+}
+<h1 class="h3 mb-3">Bienvenido, @Model.Nombre</h1>
+<p>Rol actual: <span class="badge bg-primary">@Model.Rol</span></p>
+
+<div class="list-group col-md-6">
+    <a class="list-group-item list-group-item-action" asp-controller="Perfil" asp-action="Index">Ver mi perfil</a>
+    <a class="list-group-item list-group-item-action" asp-controller="Perfil" asp-action="CambiarPassword">Cambiar mi contraseña</a>
+    @if (User.IsInRole(RolesApp.Administrador))
+    {
+        <a class="list-group-item list-group-item-action" asp-controller="Admin" asp-action="Usuarios">Administrar usuarios</a>
+    }
+</div>

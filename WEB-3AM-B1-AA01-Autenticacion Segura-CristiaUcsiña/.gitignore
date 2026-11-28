@@ -1,0 +1,12 @@
+## Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+launchSettings.json.bak
+
+## Secretos: NUNCA subir a GitHub
+secrets.json
+appsettings.Production.json
+.env

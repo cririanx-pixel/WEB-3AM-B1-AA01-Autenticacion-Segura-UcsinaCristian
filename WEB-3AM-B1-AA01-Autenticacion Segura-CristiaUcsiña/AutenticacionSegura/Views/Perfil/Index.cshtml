@@ -1,0 +1,14 @@
+@model PerfilViewModel
+@{
+    ViewData["Title"] = "Mi perfil";
+}
+<h1 class="h3 mb-3">Mi perfil</h1>
+<dl class="row col-md-8">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">Correo</dt>
+    <dd class="col-sm-9">@Model.Correo</dd>
+    <dt class="col-sm-3">Rol</dt>
+    <dd class="col-sm-9">@Model.Rol</dd>
+</dl>
+<a class="btn btn-primary" asp-action="CambiarPassword">Cambiar contraseña</a>
